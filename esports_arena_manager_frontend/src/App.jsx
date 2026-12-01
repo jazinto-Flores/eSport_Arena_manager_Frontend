@@ -8,11 +8,12 @@ import { PerfilJugador } from './components/PerfilJugador';
 import { Acceso } from './components/Acceso';
 import { EstadoCarga } from './components/EstadoCarga';
 import { Inscripciones } from './components/Inscripciones';
+import { DirectorioUsuarios } from './components/DirectorioUsuarios';
 import { AdminTorneos } from './components/AdminTorneos';
 import { api, getSession, logout, subscribeSession } from './services/arena';
 import { useColeccion } from './services/useColeccion';
 
-const vistas = ['inicio','torneos','login','registro','equipos','inscripciones','perfil','admin','inscripcion'];
+const vistas = ['inicio','torneos','login','registro','equipos','inscripciones','perfil','admin','usuarios','inscripcion'];
 function vistaDesdeUrl() {
   const vista = window.location.hash.slice(1);
   return vistas.includes(vista) ? vista : 'inicio';
@@ -35,7 +36,7 @@ export function App() {
   const [aviso, setAviso] = useState('');
   const admin = session?.rol === 'ADMIN';
   const publico = ['inicio', 'torneos', 'login', 'registro'].includes(vista);
-  const vistaActual = vista === 'inscripcion' && !torneo ? 'torneos' : !session && !publico ? 'login' : vista === 'admin' && !admin ? 'torneos' : vista;
+  const vistaActual = vista === 'inscripcion' && !torneo ? 'torneos' : !session && !publico ? 'login' : ['admin', 'usuarios'].includes(vista) && !admin ? 'torneos' : vista;
 
   function navigate(next) {
     setAviso('');
@@ -56,7 +57,7 @@ export function App() {
   }
 
   function afterRegistration() {
-    setAviso('Cuenta creada. Ahora puedes iniciar sesión.');
+    setAviso('Cuenta creada. Inicia sesión y elige tu apodo en Perfil.');
     setVista('login');
   }
 
@@ -94,15 +95,16 @@ export function App() {
                   onClick={() => navigate('torneos')}>Volver a torneos</button>
                 <div className="row justify-content-center">
                   <div className="col-12 col-md-8 col-lg-6">
-                    <FormInscripcion key={torneo.id} torneo={torneo} onInscripcionExitosa={afterEnrollment}
+                    <FormInscripcion sancionado={session.sancionado} key={torneo.id} torneo={torneo} onInscripcionExitosa={afterEnrollment}
                       onEquipos={() => navigate('equipos')} />
                   </div>
                 </div>
               </div>
             )}
-            {vistaActual === 'equipos' && <GestionEquipos admin={admin} />}
+            {vistaActual === 'equipos' && <GestionEquipos sancionado={session.sancionado} admin={admin} />}
             {vistaActual === 'inscripciones' && <Inscripciones torneos={catalogo.items} admin={admin} />}
             {vistaActual === 'perfil' && <PerfilJugador session={session} />}
+            {vistaActual === 'usuarios' && admin && <DirectorioUsuarios />}
             {vistaActual === 'admin' && admin && <AdminTorneos catalogo={catalogo} />}
           </div>
         )}

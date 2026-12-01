@@ -4,7 +4,7 @@ import { api } from '../services/arena';
 import { useColeccion } from '../services/useColeccion';
 import { EstadoCarga } from './EstadoCarga';
 
-export function FormInscripcion({ torneo, onInscripcionExitosa, onEquipos }) {
+export function FormInscripcion({ torneo, onInscripcionExitosa, onEquipos, sancionado }) {
   const { items, error: loadError, reload } = useColeccion(api.equipos);
   const [equipoId, setEquipoId] = useState('');
   const [error, setError] = useState('');
@@ -31,14 +31,15 @@ export function FormInscripcion({ torneo, onInscripcionExitosa, onEquipos }) {
       <h3 className="text-acento mb-3">Inscripción a {torneo.nombre}</h3>
       <p>{torneo.juego} · Mínimo {torneo.integrantesMinimos} integrantes</p>
       {error && <div className="alert alert-danger" role="alert">{error}</div>}
+      {sancionado && <p role="alert" className="alert alert-warning">Tu cuenta tiene una sanción activa. La inscripción está bloqueada.</p>}
       {!items && <EstadoCarga error={loadError} reload={reload} />}
-      {items && disponibles.length === 0 && (
+      {!sancionado && items && disponibles.length === 0 && (
         <>
           <p>Necesitas un equipo de este juego con suficientes integrantes.</p>
           <button type="button" className="btn btn-outline-light" onClick={onEquipos}>Gestionar equipos</button>
         </>
       )}
-      {disponibles.length > 0 && (
+      {!sancionado && disponibles.length > 0 && (
         <form onSubmit={submit}>
           <label className="form-label d-block mb-3">Equipo
             <select className="form-select" required value={equipoId} disabled={busy}

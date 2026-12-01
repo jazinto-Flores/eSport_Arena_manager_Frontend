@@ -147,6 +147,10 @@ export const api = {
   },
   registro: (body, signal) => request('/auth/registro', { method: 'POST', body, signal }),
 
+  usuarios: () => authenticated('/admin/usuarios'),
+  perfil: () => authenticated('/perfil'),
+  guardarPerfil: body => authenticated('/perfil', { method: 'PUT', body }),
+  integrante: apodo => authenticated(item('integrantes', apodo)),
   jugador: apodo => authenticated(item('jugadores', apodo)),
   torneos: () => request('/torneos'),
   guardarTorneo: (body, id) => saveItem('torneos', body, id),

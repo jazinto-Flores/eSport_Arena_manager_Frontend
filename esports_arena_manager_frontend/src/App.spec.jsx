@@ -86,7 +86,7 @@ describe('Integración del frontend con la API', () => {
     fireEvent.change(screen.getByLabelText('Correo electrónico'), { target: { value: sesion.email } });
     fireEvent.change(screen.getByLabelText('Contraseña'), { target: { value: password } });
     fireEvent.click(screen.getByRole('button', { name: 'Registrarme' }));
-    await screen.findByText('Cuenta creada. Ahora puedes iniciar sesión.');
+    await screen.findByText('Cuenta creada. Inicia sesión y elige tu apodo en Perfil.');
     expect(registration).toEqual({ nombre: 'Jugador', email: sesion.email, password });
     expect(getSession()).toBe(null);
 
@@ -160,6 +160,7 @@ describe('Integración del frontend con la API', () => {
         if (path === '/auth/login') return reply(200, { ...sesion, rol: 'ADMIN' });
         if (path === '/torneos') return reply(200, []);
         if (path === '/equipos' && options.method === 'GET') return reply(200, current ? [current] : []);
+        if (path === '/integrantes/Alpha') return reply(200, { apodo: 'Alpha', avatar: null });
         calls.push([path, options.method, body, options.headers.Authorization]);
         if (options.method === 'DELETE') {
           current = null;
@@ -177,6 +178,7 @@ describe('Integración del frontend con la API', () => {
       fireEvent.change(screen.getByLabelText('Juego'), { target: { value: 'Valorant' } });
       fireEvent.change(screen.getByLabelText('Apodo del integrante'), { target: { value: 'Alpha' } });
       fireEvent.click(screen.getByRole('button', { name: 'Agregar integrante' }));
+      await screen.findByRole('button', { name: 'Quitar a Alpha' });
       fireEvent.click(screen.getByRole('button', { name: 'Guardar equipo' }));
       await screen.findByText('Equipo creado.');
       fireEvent.click(await screen.findByRole('button', { name: 'Editar' }));

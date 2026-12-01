@@ -36,7 +36,7 @@ public class SecurityConfig {
   return http.csrf(c->c.disable()).cors(c->{}).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
   .authorizeHttpRequests(a->a.requestMatchers("/api/health","/api/auth/registro","/api/auth/login","/api/auth/refresh","/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
     .requestMatchers(HttpMethod.GET,"/api/torneos","/api/torneos/**").permitAll()
-    .requestMatchers("/api/admin/**").hasRole("ADMIN")
+    .requestMatchers("/api/admin/**","/api/jugadores/**").hasRole("ADMIN")
     .anyRequest().authenticated())
   .oauth2ResourceServer(o->o.jwt(j->j.jwtAuthenticationConverter(converter))).build();
  }

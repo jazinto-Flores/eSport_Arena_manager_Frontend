@@ -10,5 +10,7 @@ public class Equipo {
  @Column(nullable=false) public String propietarioEmail;
  @ElementCollection(fetch=FetchType.EAGER) @CollectionTable(name="equipo_integrantes", joinColumns=@JoinColumn(name="equipo_id"))
  public List<Integrante> integrantes=new ArrayList<>();
- @Embeddable public static class Integrante { public String apodo; public String rol; public Integrante() {} public Integrante(String apodo,String rol){this.apodo=apodo;this.rol=rol;} }
+ @Embeddable public static class Integrante { @Transient @com.fasterxml.jackson.annotation.JsonProperty(access=com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
+ public String avatar;
+ public String apodo; public String rol; public Integrante() {} public Integrante(String apodo,String rol){this.apodo=apodo;this.rol=rol;} }
 }

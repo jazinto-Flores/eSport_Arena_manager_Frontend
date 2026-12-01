@@ -3,9 +3,13 @@ import { api } from '../services/arena';
 import { useColeccion } from '../services/useColeccion';
 import { EstadoCarga } from './EstadoCarga';
 
+function Avatar({ integrante }) {
+  return integrante.avatar ? <img src={integrante.avatar} alt="" width="36" height="36" className="rounded-circle me-2"/> : null;
+}
+
 const initial = { nombre: '', juego: '', integrantes: [] };
 
-export function GestionEquipos({ admin }) {
+export function GestionEquipos({ admin, sancionado }) {
   const { items, error: loadError, reload } = useColeccion(api.equipos);
   const [draft, setDraft] = useState(initial);
   const [apodo, setApodo] = useState('');
@@ -22,16 +26,22 @@ export function GestionEquipos({ admin }) {
     setNotice('');
   }
 
-  function addMember() {
+  async function addMember() {
     const name = apodo.trim();
     if (!name) return;
     if (draft.integrantes.some(item => item.apodo.toLowerCase() === name.toLowerCase())) {
       setError('Ese integrante ya está agregado.');
       return;
     }
-    setDraft({ ...draft, integrantes: [...draft.integrantes, { apodo: name, rol }] });
-    setApodo('');
+    setBusy(true);
     setError('');
+    try {
+      const jugador = await api.integrante(name);
+      setDraft(prev => ({ ...prev, integrantes: [...prev.integrantes, { ...jugador, rol }] }));
+      setApodo('');
+    } catch (failure) {
+      setError(failure.message);
+    } finally { setBusy(false); }
   }
 
   async function mutate(action, message, reset) {
@@ -58,7 +68,7 @@ export function GestionEquipos({ admin }) {
       setError('Completa el nombre y el juego. Agrega a la lista todos los integrantes antes de guardar.');
       return;
     }
-    void mutate(() => api.guardarEquipo({ nombre, juego, integrantes: draft.integrantes }, draft.id),
+    void mutate(() => api.guardarEquipo({ nombre, juego, integrantes: draft.integrantes.map(({ apodo, rol }) => ({ apodo, rol })) }, draft.id),
       draft.id ? 'Equipo actualizado.' : 'Equipo creado.', true);
   }
 
@@ -68,9 +78,10 @@ export function GestionEquipos({ admin }) {
       {error && <div className="alert alert-danger" role="alert">{error}</div>}
       {notice && <div className="alert alert-success" role="status">{notice}</div>}
       {!items && <EstadoCarga error={loadError} reload={reload} />}
+      {sancionado && <p className="alert alert-warning">Tu sanción activa impide crear y editar equipos.</p>}
       <form className="p-4 bg-superficie rounded border border-secondary mb-4" onSubmit={save}>
         <h3 className="h5">{draft.id ? 'Editar equipo' : 'Nuevo equipo'}</h3>
-        <fieldset disabled={busy || !items}>
+        <fieldset disabled={busy || !items || sancionado}>
           <label className="form-label d-block">Nombre
             <input className="form-control" required maxLength={255} value={draft.nombre}
               onChange={event => setDraft({ ...draft, nombre: event.target.value })} />
@@ -100,7 +111,7 @@ export function GestionEquipos({ admin }) {
           <ul className="list-group mb-3">
             {draft.integrantes.map(member => (
               <li key={member.apodo} className="list-group-item bg-dark text-light d-flex justify-content-between align-items-center gap-2">
-                <span>{member.apodo}{member.rol && ` · ${member.rol}`}</span>
+                <span><Avatar integrante={member}/>{member.apodo}{member.rol && ` · ${member.rol}`}</span>
                 <button type="button" className="btn btn-sm btn-outline-danger"
                   aria-label={`Quitar a ${member.apodo}`}
                   onClick={() => setDraft({ ...draft, integrantes: draft.integrantes.filter(item => item !== member) })}>
@@ -118,6 +129,7 @@ export function GestionEquipos({ admin }) {
         {items?.map(equipo => (
           <li key={equipo.id} className="list-group-item bg-superficie text-light border-secondary">
             <strong>{equipo.nombre}</strong> · {equipo.juego} · {equipo.integrantes.length} integrantes
+            <ul className="list-inline my-2">{equipo.integrantes.map(i => <li key={i.apodo} className="list-inline-item"><Avatar integrante={i}/>{i.apodo}</li>)}</ul>
             {admin && <div className="small">{equipo.propietarioEmail}</div>}
             <div className="d-flex gap-2 mt-2">
               <button type="button" className="btn btn-sm btn-outline-light" disabled={busy}
