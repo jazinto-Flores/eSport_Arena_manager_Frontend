@@ -1,0 +1,62 @@
+/* Paleta 1: Arena Púrpura */
+:root {
+  --fondo-base: #0E0B16;       /* Fondo principal de la aplicación */
+  --superficie: #1C1430;       /* Fondo de tarjetas, modales y formularios */
+  --primario: #9146FF;         /* Botones principales y bordes destacados */
+  --acento: #00F5D4;           /* Títulos, highlights e indicadores de estado */
+  --texto: #F1ECFF;            /* Color de texto principal */
+  --error-color: #FF5C7A;      /* Alertas de error y cupos agotados */
+}
+
+/* Aplicación global del fondo y fuente */
+body {
+  background-color: var(--fondo-base) !important;
+  color: var(--texto) !important;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Clases personalizadas reutilizables para integrar con Bootstrap */
+.bg-superficie {
+  background-color: var(--superficie) !important;
+}
+
+.text-acento {
+  color: var(--acento) !important;
+}
+
+.btn-primario {
+  background-color: var(--primario) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primario:hover {
+  background-color: #7a22ff !important;
+  box-shadow: 0 0 10px rgba(145, 70, 255, 0.5);
+}
+
+.border-superficie {
+  border: 1px solid rgba(145, 70, 255, 0.2) !important;
+}
+:root {--fondo-base:#0b111c;--superficie:#172130;--primario:#6342c8;--acento:#8bf2cc}
+.bg-dark {background-color:var(--fondo-base)!important}
+.text-muted,.text-secondary {color:#b9c3d5!important}
+.navbar{padding:1rem 0}.navbar-brand{letter-spacing:-.05em}
+.navbar .btn-outline-light{border-color:transparent;color:#d4dfec}
+.arena-hero{border-radius:1.25rem;background-position:center;background-size:cover;padding:clamp(2rem,6vw,5.4rem);min-height:320px;display:grid;align-content:center;justify-items:start}
+.arena-hero h1{font-size:clamp(3rem,7vw,6.6rem);line-height:.94;font-weight:800;letter-spacing:-.065em}.arena-hero em{font-style:normal;color:var(--acento)}
+.arena-hero p{max-width:32rem;font-size:1.15rem;margin:1.5rem 0}
+.arena-inicio h2,.arena-filtros+h2{letter-spacing:-.04em}
+.arena-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1.25rem}
+.arena-grid .card{border-radius:1rem;overflow:hidden}
+.arena-portada{width:100%;aspect-ratio:2.25;object-fit:cover;object-position:center 36%}
+.arena-portada.reserva{display:grid;place-items:center;background:linear-gradient(115deg,#22455d,#38215d);color:white;font-weight:700;font-size:1.7rem}
+.arena-tabs{display:flex;gap:1rem;margin:1.2rem 0}.arena-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;color:#ccd5df;padding:.45rem .1rem}.arena-tabs button[aria-pressed=true]{color:var(--acento);border-color:var(--acento)}
+.arena-filtros{display:flex;align-items:end;gap:.7rem;flex-wrap:wrap}.arena-filtros label{flex:1 1 140px}.arena-filtros input,.arena-filtros select{margin-top:.3rem}
+.arena-roster{display:flex;justify-content:space-between;gap:.7rem;align-items:center;padding:.7rem 0;border-bottom:1px solid #455168;flex-wrap:wrap}.arena-roster small{display:block;color:#bcc8d7}
+button:focus-visible,a:focus-visible{outline:3px solid #8bf2cc!important;outline-offset:3px}
+
+

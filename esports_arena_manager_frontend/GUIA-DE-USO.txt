@@ -1,0 +1,28 @@
+eSports Arena Manager | Guía de demostración
+
+ACCESOS
+Frontend publicado: https://esportsarenamanagerfrontend.vercel.app/
+Swagger: https://esport-arena-manager-085g.onrender.com/swagger-ui.html
+Estado de la API: https://esport-arena-manager-085g.onrender.com/api/health
+Catálogo público: https://esport-arena-manager-085g.onrender.com/api/torneos
+En local: frontend http://localhost:5173 y Swagger http://localhost:8080/swagger-ui.html.
+
+ADMINISTRADOR DE DEMOSTRACIÓN LOCAL
+Correo: admin@example.test
+Contraseña: Password-prueba-admin-01
+Estas credenciales funcionaron en la base temporal de verificación. Para reproducir la prueba, inicia Spring Boot con SEED_ADMIN_EMAIL y SEED_ADMIN_PASSWORD configurados con esos valores sobre una base de prueba. El correo debe ser nuevo para que el inicializador lo cree. Las variables de inicialización no cambian las claves de cuentas que ya existen.
+En producción, entra con el administrador configurado por el responsable de Render. Conserva la contraseña de producción fuera de esta guía y del repositorio. Este archivo es para quien realiza la demostración.
+
+JUGADOR SANCIONADO
+Correo: toxicrage@example.test
+Contraseña: soytoxico123
+
+RECORRIDO
+1. Inicio presenta la plataforma y las convocatorias. Alterna Abiertas y Próximos cierres. Explorar torneos abre el catálogo con búsqueda por nombre, juego, estado y rango de fechas.
+2. Desde Crear cuenta, registra un jugador con un correo de prueba y una contraseña de al menos ocho caracteres. Inicia sesión. En Equipos crea un equipo de Valorant y agrega cada apodo antes de guardar.
+3. Con el administrador abre Administrar torneos. Crea un torneo de Valorant con 4 cupos, mínimo 1 integrante, cierre futuro y estado Abierto. Editar permite modificar el torneo. Hay portadas incluidas para Valorant, League of Legends y Rocket League. Para otro juego ingresa una URL HTTPS directa a su imagen.
+4. En la fila del torneo pulsa Equipos inscritos. Selecciona el equipo compatible y pulsa Añadir al torneo. Deben aparecer su propietario e integrantes y aumentar en uno los inscritos. Otro torneo conserva su propia lista.
+5. Entra con el jugador y abre Inscripciones. Debe ver la inscripción creada por el administrador en su nombre. Vuelve a entrar como administrador y retira la escuadra. Se libera el cupo y la escuadra sigue disponible en Equipos.
+6. En Perfil consulta ToxicRage. Si tiene una sanción activa, un equipo con ese apodo no podrá inscribirse. También puedes probar un torneo cerrado, lleno o con plazo vencido.
+7. En Swagger usa POST /api/auth/login con email y password. Copia token, pulsa Authorize y pega el token sin comillas. POST /api/inscripciones recibe torneoId y equipoId. DELETE /api/inscripciones/{id} recibe el ID de la inscripción y requiere ADMIN. Para gestionar sanciones usa /api/admin/sanciones.
+
