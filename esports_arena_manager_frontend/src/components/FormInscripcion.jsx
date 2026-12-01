@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { compatible } from './arenaRules';
 import { api } from '../services/arena';
 import { useColeccion } from '../services/useColeccion';
 import { EstadoCarga } from './EstadoCarga';
@@ -9,8 +10,7 @@ export function FormInscripcion({ torneo, onInscripcionExitosa, onEquipos }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const disponibles = items?.filter(equipo =>
-    equipo.juego.toLowerCase() === torneo.juego.toLowerCase()
-    && equipo.integrantes.length >= torneo.integrantesMinimos) ?? [];
+    compatible(equipo,torneo)) ?? [];
 
   async function submit(event) {
     event.preventDefault();

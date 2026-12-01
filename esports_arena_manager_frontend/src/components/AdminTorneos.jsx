@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PlantillasTorneo } from './PlantillasTorneo';
 import { api } from '../services/arena';
 import { EstadoCarga } from './EstadoCarga';
 
@@ -15,6 +16,7 @@ const fields = [
 ];
 
 export function AdminTorneos({ catalogo }) {
+  const [seleccion,setSeleccion]=useState(null);
   const [draft, setDraft] = useState(initial);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -46,7 +48,7 @@ export function AdminTorneos({ catalogo }) {
     void mutate(() => api.guardarTorneo({
       nombre: nombre.trim(), juego: juego.trim(), estado,
       cuposMaximos: Number(cuposMaximos), integrantesMinimos: Number(integrantesMinimos),
-      cierreInscripcion,
+      imagenUrl: draft.imagenUrl?.trim() || null, cierreInscripcion,
     }, id), id ? 'Torneo actualizado.' : 'Torneo creado.', true);
   }
 
@@ -68,6 +70,7 @@ export function AdminTorneos({ catalogo }) {
                   onChange={event => setDraft({ ...draft, [name]: event.target.value })} />
               </label>
             ))}
+            <label className="col-md-6">Portada del juego (URL HTTPS opcional)<input type="url" pattern="https://.+" maxLength={1000} className="form-control" value={draft.imagenUrl ?? ''} onChange={e=>setDraft({...draft,imagenUrl:e.target.value})}/></label>
             <label className="col-md-6">Estado
               <select className="form-select" value={draft.estado}
                 onChange={event => setDraft({ ...draft, estado: event.target.value })}>
@@ -85,6 +88,7 @@ export function AdminTorneos({ catalogo }) {
           <li key={torneo.id} className="list-group-item bg-superficie text-light border-secondary">
             <strong>{torneo.nombre}</strong> · {torneo.estado} · {torneo.inscritos}/{torneo.cuposMaximos} inscritos
             <div className="d-flex gap-2 mt-2">
+              <button className="btn btn-sm btn-primario" aria-expanded={seleccion===torneo.id} onClick={()=>setSeleccion(seleccion===torneo.id?null:torneo.id)}>Equipos inscritos</button>
               <button type="button" className="btn btn-sm btn-outline-light" disabled={busy}
                 onClick={() => { setDraft(torneo); setError(''); setNotice(''); }}>Editar</button>
               <button type="button" className="btn btn-sm btn-outline-danger" disabled={busy}
@@ -94,6 +98,7 @@ export function AdminTorneos({ catalogo }) {
                   }
                 }}>Eliminar</button>
             </div>
+            {seleccion===torneo.id && <PlantillasTorneo torneo={torneo} actualizar={catalogo.reload}/>}
           </li>
         ))}
       </ul>

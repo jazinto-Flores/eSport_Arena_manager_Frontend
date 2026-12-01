@@ -1,5 +1,5 @@
 export function Navbar({ session, vistaActual, onCambiarVista, onLogout }) {
-  const links = [['torneos', 'Torneos']];
+  const links = [['inicio','Inicio'], ['torneos', 'Torneos']];
   if (session) {
     links.push(['equipos', 'Equipos'], ['inscripciones', 'Inscripciones'], ['perfil', 'Perfil']);
     if (session.rol === 'ADMIN') links.push(['admin', 'Administrar torneos']);
@@ -10,9 +10,9 @@ export function Navbar({ session, vistaActual, onCambiarVista, onLogout }) {
   return (
     <nav className="navbar navbar-dark bg-superficie border-bottom border-secondary mb-4" aria-label="Navegación principal">
       <div className="container gap-2">
-        <a className="navbar-brand text-acento fw-bold" href="#torneos"
-          onClick={event => { event.preventDefault(); onCambiarVista('torneos'); }}>
-          🎮 eSports Arena Manager
+        <a className="navbar-brand text-acento fw-bold" href="#inicio"
+          onClick={event => { event.preventDefault(); onCambiarVista('inicio'); }}>
+          eSports Arena Manager
         </a>
         <div className="d-flex flex-wrap align-items-center gap-2">
           {links.map(([view, label]) => (

@@ -154,6 +154,7 @@ export const api = {
   equipos: () => authenticated('/equipos'),
   guardarEquipo: (body, id) => saveItem('equipos', body, id),
   eliminarEquipo: id => authenticated(item('equipos', id), { method: 'DELETE' }),
+  retirar: id => authenticated(item('inscripciones', id), { method: 'DELETE' }),
   inscripciones: () => authenticated('/inscripciones'),
   inscribir: body => authenticated('/inscripciones', { method: 'POST', body }),
 };

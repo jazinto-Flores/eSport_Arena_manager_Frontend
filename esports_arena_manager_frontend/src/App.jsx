@@ -1,4 +1,5 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
+import { Inicio } from './components/Inicio';
 import { Navbar } from './components/Navbar';
 import { ListaTorneos } from './components/ListaTorneos';
 import { FormInscripcion } from './components/FormInscripcion';
@@ -11,15 +12,30 @@ import { AdminTorneos } from './components/AdminTorneos';
 import { api, getSession, logout, subscribeSession } from './services/arena';
 import { useColeccion } from './services/useColeccion';
 
+const vistas = ['inicio','torneos','login','registro','equipos','inscripciones','perfil','admin','inscripcion'];
+function vistaDesdeUrl() {
+  const vista = window.location.hash.slice(1);
+  return vistas.includes(vista) ? vista : 'inicio';
+}
+
 export function App() {
   const session = useSyncExternalStore(subscribeSession, getSession);
   const catalogo = useColeccion(api.torneos);
-  const [vista, setVista] = useState('torneos');
+  const [vista, setVistaActual] = useState(vistaDesdeUrl);
+  useEffect(() => {
+    function sync() { setVistaActual(vistaDesdeUrl()); }
+    window.addEventListener('hashchange',sync);
+    return () => window.removeEventListener('hashchange',sync);
+  }, []);
+  function setVista(next) {
+    if (window.location.hash !== '#' + next) window.history.pushState(null,'','#' + next);
+    setVistaActual(next);
+  }
   const [torneo, setTorneo] = useState(null);
   const [aviso, setAviso] = useState('');
   const admin = session?.rol === 'ADMIN';
-  const publico = ['torneos', 'login', 'registro'].includes(vista);
-  const vistaActual = !session && !publico ? 'login' : vista === 'admin' && !admin ? 'torneos' : vista;
+  const publico = ['inicio', 'torneos', 'login', 'registro'].includes(vista);
+  const vistaActual = vista === 'inscripcion' && !torneo ? 'torneos' : !session && !publico ? 'login' : vista === 'admin' && !admin ? 'torneos' : vista;
 
   function navigate(next) {
     setAviso('');
@@ -36,7 +52,7 @@ export function App() {
 
   function afterLogin() {
     setAviso('');
-    setVista(torneo ? 'inscripcion' : 'torneos');
+    setVista(torneo ? 'inscripcion' : ['equipos','inscripciones','perfil'].includes(vista) ? vista : 'torneos');
   }
 
   function afterRegistration() {
@@ -47,7 +63,7 @@ export function App() {
   function afterEnrollment() {
     catalogo.reload();
     if (!getSession()) return;
-    setVista(current => current === 'inscripcion' ? 'torneos' : current);
+    if (vistaDesdeUrl() === 'inscripcion') setVista('torneos');
     setAviso('Inscripción confirmada.');
   }
 
@@ -56,6 +72,7 @@ export function App() {
       <Navbar session={session} vistaActual={vistaActual} onCambiarVista={navigate}
         onLogout={() => { logout(); navigate('torneos'); }} />
       <main className="flex-grow-1">
+        {vistaActual === 'inicio' && <Inicio catalogo={catalogo} navegar={navigate} seleccionar={select} />}
         {vistaActual === 'torneos' && (
           <>
             {aviso && <p className="container alert alert-success" role="status">{aviso}</p>}

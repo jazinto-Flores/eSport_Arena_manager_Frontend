@@ -10,6 +10,7 @@ public class Torneo {
  @Min(1) public int cuposMaximos;
  @Min(0) public int inscritos;
  @Min(1) public int integrantesMinimos;
+ @Column(length=1000) public String imagenUrl;
  public String cierreInscripcion;
  @Version public Long version;
 }

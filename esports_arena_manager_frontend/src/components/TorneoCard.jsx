@@ -1,12 +1,18 @@
 
-export function TorneoCard({ torneo, onSeleccionar }) {
-  const cuposDisponibles = torneo.cuposMaximos - torneo.inscritos;
-  const estaLleno = cuposDisponibles <= 0;
-  const cerrado = torneo.estado?.toUpperCase() !== 'ABIERTO';
+import { useState } from 'react';
+import { cuposDisponibles as libres, abierto, portada } from './arenaRules';
 
+export function TorneoCard({ torneo, onSeleccionar }) {
+  const cuposDisponibles = libres(torneo);
+  const estaLleno = cuposDisponibles <= 0;
+  const cerrado = !abierto(torneo);
+
+  const [fallida,setFallida]=useState('');
+  const imagen=portada(torneo);
   return (
     /* h-100 asegura que todas las tarjetas tengan la misma altura en la fila */
     <div className="card bg-superficie border-superficie text-light h-100 shadow-sm">
+      {imagen && imagen !== fallida ? <img className="arena-portada" src={imagen} alt={torneo.juego} onError={()=>setFallida(imagen)}/> : <div className="arena-portada reserva">{torneo.juego}</div>}
       <div className="card-body d-flex flex-column justify-content-between p-4">
         <div>
           <div className="d-flex justify-content-between align-items-center mb-3">
@@ -24,6 +30,7 @@ export function TorneoCard({ torneo, onSeleccionar }) {
           </p>
         </div>
 
+        <p className="small mt-3 mb-0">{torneo.inscritos}/{torneo.cuposMaximos} equipos · Mínimo {torneo.integrantesMinimos} integrantes</p>
         <div className="mt-4">
           <button 
             className="btn btn-primario w-100 py-2"
