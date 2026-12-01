@@ -2,7 +2,7 @@ export function Navbar({ session, vistaActual, onCambiarVista, onLogout }) {
   const links = [['inicio','Inicio'], ['torneos', 'Torneos']];
   if (session) {
     links.push(['equipos', 'Equipos'], ['inscripciones', 'Inscripciones'], ['perfil', 'Perfil']);
-    if (session.rol === 'ADMIN') links.push(['admin', 'Administrar torneos']);
+    if (session.rol === 'ADMIN') links.push(['admin', 'Administrar torneos'], ['usuarios', 'Usuarios']);
   } else {
     links.push(['login', 'Iniciar sesión'], ['registro', 'Crear cuenta']);
   }
