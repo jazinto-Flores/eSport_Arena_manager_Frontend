@@ -147,7 +147,6 @@ export const api = {
   },
   registro: (body, signal) => request('/auth/registro', { method: 'POST', body, signal }),
 
-  usuarios: () => authenticated('/admin/usuarios'),
   perfil: () => authenticated('/perfil'),
   guardarPerfil: body => authenticated('/perfil', { method: 'PUT', body }),
   integrante: apodo => authenticated(item('integrantes', apodo)),

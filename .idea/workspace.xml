@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="babc23e2-eca1-400c-a261-77425f83fbeb" name="Changes" comment="Guia de Uso para pruebas de USUARIOS" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="entrega-fullstack" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Tynx006&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/jazinto-Flores/eSport_Arena_manager_Frontend.git&quot;,
+    &quot;accountId&quot;: &quot;e75541f4-65d8-453b-b1b3-a12179338f78&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="3MbBB8uI6ofNR7JWiRGZQ98GzzU" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;#4 on entrega-fullstack&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="eSport_Arena_manager_Frontend" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="eSport_Arena_manager_Frontend" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.27258.169" />
+        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.27258.169" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="babc23e2-eca1-400c-a261-77425f83fbeb" name="Changes" comment="" />
+      <created>1795609248897</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795609248897</updated>
+      <workItem from="1795609250145" duration="4065000" />
+      <workItem from="1796089312578" duration="29000" />
+      <workItem from="1796089512094" duration="66000" />
+      <workItem from="1796090134403" duration="108000" />
+      <workItem from="1796090335927" duration="4160000" />
+      <workItem from="1796106762049" duration="1247000" />
+    </task>
+    <task id="LOCAL-00001" summary="Configuración Render y Vercel">
+      <option name="closed" value="true" />
+      <created>1795609537766</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1795609537766</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Mejora de diseño/presentación, reimplementación de pruebas unitarias y complejización de sistema de edición de torneos.">
+      <option name="closed" value="true" />
+      <created>1796091056038</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796091056038</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Perfil Sancionado por defecto, mejora en pestaña de perfiles y busqueda de jugadores con vista de administrador.">
+      <option name="closed" value="true" />
+      <created>1796106837480</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796106837480</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Guia de Uso para pruebas de USUARIOS">
+      <option name="closed" value="true" />
+      <created>1796107396780</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796107396780</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Configuración Render y Vercel" />
+    <MESSAGE value="Mejora de diseño/presentación, reimplementación de pruebas unitarias y complejización de sistema de edición de torneos." />
+    <MESSAGE value="Perfil Sancionado por defecto, mejora en pestaña de perfiles y busqueda de jugadores con vista de administrador." />
+    <MESSAGE value="Guia de Uso para pruebas de USUARIOS" />
+    <option name="LAST_COMMIT_MESSAGE" value="Guia de Uso para pruebas de USUARIOS" />
+  </component>
+</project>
